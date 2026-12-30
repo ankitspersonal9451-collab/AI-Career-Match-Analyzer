@@ -2247,3 +2247,159 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* =========================================================
+   MOBILE LAYOUT FIX
+========================================================= */
+
+@media (max-width: 700px) {
+  .career-analyzer,
+  .career-container {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .career-analyzer {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  /* Prevent grid and flex children from overflowing */
+  .career-analyzer .career-upload-grid,
+  .career-analyzer .career-upload-grid > *,
+  .career-analyzer .career-upload-card,
+  .career-analyzer .career-ats-jd-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  /* Keep upload cards fully visible */
+  .career-analyzer .career-upload-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .career-analyzer .career-upload-card {
+    padding: 24px 16px;
+    overflow-wrap: anywhere;
+  }
+
+  /* Make the job description section fit the screen */
+  .career-analyzer .career-ats-jd-card {
+    padding: 16px;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .career-analyzer .career-ats-jd-heading {
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+
+  .career-analyzer .career-ats-jd-input {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .career-analyzer .career-ats-jd-footer {
+    width: 100%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  /* Keep comparison cards within the mobile screen */
+  .career-analyzer .career-mode-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .career-analyzer .career-mode-card {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 420px) {
+  .career-analyzer .career-mode-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* =========================================================
+   MOBILE WIDTH FIX
+========================================================= */
+
+.career-analyzer,
+.career-container {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.career-analyzer * {
+  min-width: 0;
+}
+
+.career-upload-grid {
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.career-upload-card {
+  width: 100%;
+  max-width: 100%;
+}
+
+.career-ats-jd-card {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 18px;
+}
+
+.career-ats-jd-input {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+@media (max-width: 700px) {
+  .career-analyzer {
+    padding-left: 12px;
+    padding-right: 12px;
+    overflow-x: clip;
+  }
+
+  .career-container {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .career-upload-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .career-upload-card,
+  .career-ats-jd-card {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .career-ats-jd-input {
+    width: 100%;
+    min-width: 0;
+    font-size: 13px;
+  }
+
+  .career-ats-jd-heading {
+    flex-wrap: wrap;
+  }
+}

@@ -1369,9 +1369,6 @@ function CareerAnalyzer() {
                     <span className="career-mode-description">
                       {item.description}
                     </span>
-                    <span className="career-mode-indicator">
-                      {active ? "Selected" : "Select mode"}
-                    </span>
                   </button>
                 );
               })}
