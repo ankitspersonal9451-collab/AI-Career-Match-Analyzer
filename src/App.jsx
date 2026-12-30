@@ -83,7 +83,7 @@ const projects = [
     description:
       "An AI-powered application designed to analyze resumes and compare candidate skills with job descriptions.",
     technologies: ["Python", "Groq API", "Pydantic", "PDF Parsing"],
-    status: "In Progress",
+    status: "completed",
     icon: Sparkles,
   },
   {
