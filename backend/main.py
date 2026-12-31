@@ -40,13 +40,15 @@ app = FastAPI(
     version="2.3.0",
 )
 
+
 app.add_middleware(
     CORSMiddleware,
-   allow_origins=[
-    "http://localhost:5173",
-    "http://127.0.0.1:5173",
-    "https://ai-career-match-analyzer-ankit.vercel.app",
-],
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "https://ai-career-match-analyzer-ankit.vercel.app",
+    ],
+    allow_origin_regex=r"https?://(localhost|127\.0\.0\.1)(:\d+)?",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -782,29 +784,48 @@ async def health():
 @app.post("/analyze")
 async def analyze_with_ankit(
     visitor_resume: UploadFile = File(...),
-    job_description: str = Form(...),
+    job_description: UploadFile = File(...),
 ):
-    if not job_description.strip():
-        raise HTTPException(
-            status_code=400,
-            detail="Please provide a job description.",
-        )
-
     visitor_text = await save_and_extract(visitor_resume)
+    job_description_text = await save_and_extract(job_description)
+
     ankit_text = profile_to_text(ANKIT_PROFILE)
 
-    visitor_results = analyze_resume(visitor_text, job_description)
-    ankit_results = analyze_resume(ankit_text, job_description)
-
-    results = compare_candidates(
-        visitor_results,
-        ankit_results,
+    visitor_results = analyze_resume(
+        visitor_text,
+        job_description_text,
     )
+
+    ankit_results = analyze_resume(
+        ankit_text,
+        job_description_text,
+    )
+
+    results = {
+    "visitor": visitor_results,
+    "ankit": ankit_results,
+    "comparison": {
+        "score_difference": round(
+            abs(
+                visitor_results["overall_score"]
+                - ankit_results["overall_score"]
+            ),
+            2,
+        ),
+        "higher_match": (
+            "Visitor"
+            if visitor_results["overall_score"] > ankit_results["overall_score"]
+            else "Ankit"
+            if ankit_results["overall_score"] > visitor_results["overall_score"]
+            else "Tie"
+        ),
+    },
+}
 
     ai_analysis = generate_ai_analysis(
         visitor_text,
         ankit_text,
-        job_description,
+        job_description_text,
         results,
     )
 
@@ -823,24 +844,19 @@ async def analyze_with_ankit(
 @app.post("/analyze/resume-job")
 async def analyze_resume_job(
     resume: UploadFile = File(...),
-    job_description: str = Form(...),
+    job_description: UploadFile = File(...),
 ):
-    if not job_description.strip():
-        raise HTTPException(
-            status_code=400,
-            detail="Please provide a job description.",
-        )
-
     resume_text = await save_and_extract(resume)
+    job_description_text = await save_and_extract(job_description)
 
     results = analyze_resume(
         resume_text,
-        job_description,
+        job_description_text,
     )
 
     ai_analysis = generate_resume_job_analysis(
         resume_text,
-        job_description,
+        job_description_text,
         results,
     )
 
